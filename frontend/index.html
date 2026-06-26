@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Champagne Catalog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-conteudo">
+      <h1>Champagne Catalog</h1>
+
+      <section class="stats" aria-label="Catalog summary">
+        <div class="stat">
+          <strong id="stat-total">-</strong>
+          <span>Champagnes</span>
+        </div>
+        <div class="stat">
+          <strong id="stat-favoritos">-</strong>
+          <span>Favorites</span>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <section class="area-formulario">
+      <div class="topo-secao">
+        <div>
+          <h2 id="titulo-formulario">Add champagne</h2>
+        </div>
+        <button class="btn-secundario escondido" id="btn-cancelar" type="button">Cancel edit</button>
+      </div>
+
+      <form class="formulario" id="form-champagne">
+        <input type="hidden" id="champagne-id">
+
+        <label>
+          Name
+          <input type="text" id="nome" placeholder="Ex: Brut Imperial" maxlength="200" required>
+        </label>
+
+        <label>
+          House
+          <input type="text" id="marca" placeholder="Ex: Moet & Chandon" maxlength="200" required>
+        </label>
+
+        <label>
+          Style
+          <select id="tipo" required>
+            <option value="brut">Brut</option>
+            <option value="extra brut">Extra Brut</option>
+            <option value="demi-sec">Demi-Sec</option>
+            <option value="rose">Rose</option>
+            <option value="blanc de blancs">Blanc de Blancs</option>
+            <option value="outro">Other</option>
+          </select>
+        </label>
+
+        <label>
+          Year
+          <input type="number" id="ano" min="1800" required>
+        </label>
+
+        <label class="campo-preco">
+          Price
+          <span class="preco-input">
+            <input type="number" id="preco" min="0.01" step="0.01" placeholder="49.90" required>
+            <span>EUR</span>
+          </span>
+        </label>
+
+        <!-- Field for choosing the champagne image -->
+        <label class="campo-imagem">
+          Image
+          <span class="upload-imagem" title="No file selected">
+            <input type="file" id="imagem" accept="image/png,image/jpeg,image/webp" title="No file selected">
+            <span class="upload-botao">Choose image</span>
+            <img class="upload-preview escondido" id="imagem-preview" alt="Selected image preview">
+            <span class="upload-nome" id="imagem-nome">No file selected</span>
+          </span>
+        </label>
+
+        <button class="btn-principal" id="btn-guardar" type="submit">Add</button>
+      </form>
+    </section>
+
+    <p id="mensagem" class="mensagem"></p>
+
+    <section class="secao-lista">
+      <div class="topo-secao">
+        <div>
+          <p class="rotulo-secao">Collection</p>
+          <h2>Champagne list</h2>
+        </div>
+      </div>
+      <div class="lista" id="lista-champagnes"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
